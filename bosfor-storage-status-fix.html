@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DAF Казахстан — Прайс-лист</title><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"><style>
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface2: #f0ede6;
+  --border: #ddd9d0;
+  --orange: #e8820c;
+  --orange-dark: #c46a00;
+  --orange-light: #fff3e0;
+  --navy: #1a2035;
+  --text: #1a1a1a;
+  --text-mid: #444;
+  --text-muted: #888;
+  --radius: 4px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Source Sans 3', sans-serif; font-weight: 300; min-height: 100vh; }
+.site-header { background: var(--navy); position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 20px rgba(0,0,0,0.25); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 60px; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-badge { background: var(--orange); color: #fff; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: 2px; padding: 5px 14px; clip-path: polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); }
+.logo-text { font-family: 'Oswald', sans-serif; font-size: 0.8rem; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+.header-nav { display: flex; gap: 2rem; align-items: center; }
+.header-nav a { font-family: 'Oswald', sans-serif; font-size: 0.82rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+.header-nav a:hover { color: var(--orange); }
+.hero { background: var(--navy); padding: 3.5rem 2.5rem 3rem; position: relative; overflow: hidden; }
+.hero::before { content:''; position:absolute; top:0; right:0; width:50%; height:100%; background:linear-gradient(135deg,transparent 40%,rgba(232,130,12,0.08) 100%); pointer-events:none; }
+.hero::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:1px; background:linear-gradient(90deg,var(--orange) 0%,transparent 60%); }
+.hero-label { font-family: 'Oswald', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; color: var(--orange); margin-bottom: 0.8rem; }
+.hero-title { font-family: 'Oswald', sans-serif; font-size: 3rem; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 2px; line-height: 1.05; margin-bottom: 0.8rem; }
+.hero-title span { color: var(--orange); }
+.hero-sub { font-size: 0.95rem; color: rgba(255,255,255,0.45); font-weight: 300; letter-spacing: 0.3px; }
+.page-body { max-width: 1280px; margin: 0 auto; padding: 2.5rem; display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start; }
+.section-label { font-family: 'Oswald', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+.section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+.price-section { grid-column: 1; }
+.search-bar { display: flex; gap: 0.8rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+.search-wrapper { position: relative; flex: 1; min-width: 200px; }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.search-input { width: 100%; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; padding: 9px 12px 9px 36px; outline: none; color: var(--text); transition: border-color 0.2s, box-shadow 0.2s; }
+.search-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(232,130,12,0.1); }
+.search-input::placeholder { color: var(--text-muted); }
+.cat-filter { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-family: 'Source Sans 3', sans-serif; font-size: 0.85rem; padding: 9px 12px; color: var(--text-mid); outline: none; cursor: pointer; }
+.cat-filter:focus { border-color: var(--orange); }
+.results-count { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+.results-count strong { color: var(--orange); }
+.price-table { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); }
+.price-table table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.price-table thead th { font-family: 'Oswald', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); padding: 11px 14px; text-align: left; background: var(--surface2); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.price-table thead th.right { text-align: right; }
+.price-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
+.price-table tbody tr:last-child { border-bottom: none; }
+.price-table tbody tr:hover { background: var(--orange-light); }
+.price-table tbody td { padding: 10px 14px; color: var(--text-mid); vertical-align: middle; }
+.td-name { color: var(--text) !important; font-weight: 500; min-width: 200px; }
+.td-article { font-family: 'Oswald', sans-serif; font-size: 0.85rem; letter-spacing: 0.5px; color: var(--text-muted) !important; white-space: nowrap; }
+.td-price { text-align: right; font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600; color: var(--orange) !important; white-space: nowrap; }
+.td-minOrder { font-size: 0.75rem; color: var(--text-muted) !important; text-align: right; white-space: nowrap; }
+.cat-badge { display: inline-block; background: var(--surface2); border: 1px solid var(--border); border-radius: 3px; font-size: 0.7rem; padding: 2px 6px; font-family: 'Oswald', sans-serif; letter-spacing: 0.5px; white-space: nowrap; }.status-badge{display:inline-flex;align-items:center;gap:5px;font-size:0.72rem;padding:3px 9px;border-radius:3px;font-family:'Oswald',sans-serif;letter-spacing:0.5px;white-space:nowrap;font-weight:500}.status-badge::before{content:'';width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0}.status-instock{background:rgba(34,197,94,0.12);color:#16a34a;border:1px solid rgba(34,197,94,0.3)}.status-instock::before{background:#22c55e}.status-transit{background:rgba(234,179,8,0.12);color:#b45309;border:1px solid rgba(234,179,8,0.3)}.status-transit::before{background:#eab308}.status-order{background:rgba(148,163,184,0.12);color:#64748b;border:1px solid rgba(148,163,184,0.3)}.status-order::before{background:#94a3b8}
+.no-results { text-align: center; padding: 3rem; color: var(--text-muted); font-size: 0.9rem; }
+.sidebar { grid-column: 2; display: flex; flex-direction: column; gap: 1.5rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); overflow: hidden; }
+.card-header { background: var(--navy); padding: 13px 18px; font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 8px; }
+.card-header .dot { width:6px; height:6px; border-radius:50%; background:var(--orange); display:inline-block; }
+.card-body { padding: 18px; }
+.contact-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.contact-item:last-child { margin-bottom: 0; }
+.contact-icon { width:36px; height:36px; background:var(--orange-light); border:1px solid rgba(232,130,12,0.2); border-radius:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:0.9rem; }
+.contact-label { font-size:0.72rem; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); margin-bottom:2px; font-family:'Oswald',sans-serif; }
+.contact-value { font-size:0.92rem; font-weight:500; color:var(--text); line-height:1.3; }
+.contact-value a { color:var(--orange); text-decoration:none; }
+.contact-value a:hover { text-decoration:underline; }
+.req-row { display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--border); gap:1rem; }
+.req-row:last-child { border-bottom:none; }
+.req-key { font-size:0.75rem; color:var(--text-muted); flex-shrink:0; font-family:'Oswald',sans-serif; letter-spacing:0.5px; }
+.req-val { font-size:0.85rem; font-weight:500; color:var(--text); text-align:right; word-break:break-all; }
+.note-card { background:var(--orange-light); border:1px solid rgba(232,130,12,0.25); border-radius:6px; padding:13px 15px; font-size:0.8rem; color:var(--text-mid); line-height:1.6; }
+.note-card strong { color:var(--orange-dark); }
+footer { background:var(--navy); margin-top:3rem; padding:1.5rem 2.5rem; display:flex; align-items:center; justify-content:space-between; }
+.footer-left { font-size:0.78rem; color:rgba(255,255,255,0.3); font-family:'Oswald',sans-serif; letter-spacing:1px; }
+.footer-right { font-size:0.75rem; color:rgba(255,255,255,0.25); }
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+@media (max-width:900px) {
+  .page-body { grid-template-columns:1fr; padding:1.5rem; }
+  .sidebar { grid-column:1; }
+  .hero { padding:2rem 1.5rem; }
+  .hero-title { font-size:2rem; }
+  .header-inner { padding:0 1.5rem; }
+  .header-nav { display:none; }
+}
+</style></head><body><header class="site-header"><div class="header-inner"><div class="logo"><div class="logo-badge">DAF</div><div class="logo-text">Bosfor Motors</div></div><nav class="header-nav"><a href="#prices">Прайс-лист</a><a href="#contacts">Контакты</a><a href="#requisites">Реквизиты</a></nav></div></header><div class="hero"><div class="hero-label">Официальный дилер DAF Trucks N.V.</div><div class="hero-title">Прайс-лист<br><span>актуального склада</span></div><div class="hero-sub">Актуальные цены · Оригинальные запчасти · <span id="eurRate" style="display:none"></span></div></div><div class="page-body"><div class="price-section" id="prices"><div class="section-label">Прайс-лист</div><div class="search-bar"><div class="search-wrapper"><svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="text" class="search-input" id="_0xsi" placeholder="Поиск по наименованию, артикулу или бренду..."></div><select class="cat-filter" id="_0xcf"><option value="">Все статусы</option><option value="instock">В наличии</option><option value="transit">В пути</option><option value="order">На заказ</option></select></div><div class="results-count">Показано: <strong id="resultCount">0</strong> из <strong id="totalCount">0</strong> позиций</div><div class="price-table"><table><thead><tr><th>Наименование</th><th>Артикул</th><th>Статус</th><th>Бренд</th><th class="right">Цена (₸)</th><th class="right">Наличие</th></tr></thead><tbody id="priceTableBody"></tbody></table><div class="no-results" id="noResults" style="display:none;">Ничего не найдено</div></div><div class="note-card" style="margin-top:1rem;"><strong>Внимание:</strong> Цены указаны в тенге (₸) и актуальны на дату последнего обновления. Стоимость может изменяться в зависимости от курса валют. Уточняйте наличие у менеджеров.
+    </div></div><div class="sidebar"><div class="card" id="contacts"><div class="card-header"><span class="dot"></span> Контакты</div><div class="card-body"><div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-label">Адрес</div><div class="contact-value">г. Алматы, ул. Суюнбая, 211</div></div></div><div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-label">Телефон</div><div class="contact-value"><a href="tel:+77010912341">+7 701 091 23 41</a></div></div></div><div class="contact-item"><div class="contact-icon">📱</div><div><div class="contact-label">WhatsApp</div><div class="contact-value"><a href="https://wa.me/77010912341">+7 701 091 23 41</a></div></div></div><div class="contact-item"><div class="contact-icon">✉️</div><div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:chingiz.badalov@bosformotors.kz">chingiz.badalov@bosformotors.kz</a></div></div></div><div class="contact-item"><div class="contact-icon">🕐</div><div><div class="contact-label">Режим работы</div><div class="contact-value">Пн–Пт: 09:00–18:00<br></div></div></div></div></div><div class="card" id="requisites"><div class="card-header"><span class="dot"></span> Реквизиты</div><div class="card-body"><div class="req-row"><div class="req-key">Компания</div><div class="req-val">ТОО «Bosfor Motors» (Босфор Моторс)</div></div><div class="req-row"><div class="req-key">БИН</div><div class="req-val">060640001971</div></div><div class="req-row"><div class="req-key">Банк</div><div class="req-val">АО ДБ "КЗИ Банк"</div></div><div class="req-row"><div class="req-key">ИИК</div><div class="req-val">KZ548851022031163500</div></div><div class="req-row"><div class="req-key">БИК</div><div class="req-val">KZIBKZKA</div></div><div class="req-row"><div class="req-key">КБе</div><div class="req-val">17</div></div></div></div></div></div><footer><div class="footer-left">DAF Trucks N.V. — Официальный дилер</div><div class="footer-right">Цены указаны в тенге (₸) с НДС</div></footer><script>
+const _0xpd = [
+  {name:`Вкладыш коренной главного подшипника коленчатого вала двигателя`,article:`2239665`,category:`-`,brand:`PACCAR`,priceEur:18,minOrder:`70 шт`,status:`transit`},
+  {name:`Вкладыш коренного подшипника коленчатого вала, верхний`,article:`2239664`,category:`-`,brand:`PACCAR`,priceEur:21.10,minOrder:`70 шт`,status:`transit`},
+  {name:`Вкладыш шатунный, верхний`,article:`1858819`,category:`-`,brand:`PACCAR`,priceEur:15,minOrder:`60 шт`,status:`transit`},
+  {name:`Вкладыш шатунного подшипника двигателя`,article:`1655712`,category:`-`,brand:`PACCAR`,priceEur:15.10,minOrder:`60 шт`,status:`transit`},
+  {name:`Уплотнительное кольцо коленчатого вала, картер маховика`,article:`1876190 → 2434723`,category:`-`,brand:`PACCAR`,priceEur:66,minOrder:`60 шт`,status:`transit`},
+  {name:`Уплотнительное кольцо коленчатого вала, передняя крышка`,article:`1876189 → 2434722`,category:`-`,brand:`PACCAR`,priceEur:62,minOrder:`60 шт`,status:`transit`},
+  {name:`Насос системы охлаждения с вискомуфтой двигателя`,article:`2452067RN`,category:`-`,brand:`PACCAR`,priceEur:655,minOrder:`10 шт`,status:`transit`},
+  {name:`Набор поршневых колец двигателя`,article:`1873904`,category:`-`,brand:`PACCAR`,priceEur:46.95,minOrder:`60 шт`,status:`transit`},
+  {name:`Аккумулятор Endurance EFB 12V 240Ah 1200A 518х276х242`,article:`2167681`,category:`-`,brand:`DAF`,fixedPrice:185000,minOrder:`24 шт`,status:`transit`},
+  {name:`Комплект сцепления на DAF XF 105 ASTRONIC TRP`,article:`1545335RN`,category:`-`,brand:`TRP`,priceEur:320,minOrder:`25 шт`,status:`transit`},
+  {name:`Фильтр топливный сепаратора`,article:`2169185`,category:`-`,brand:`TRP`,priceEur:16,minOrder:`56 шт`,status:`transit`},
+  {name:`Фильтр модуля фильтрации картерных газов`,article:`2299013`,category:`-`,brand:`DAF`,priceEur:95,minOrder:`60 шт`,status:`transit`},
+  {name:`Ремкомплект клапана топливного фильтра DAF двигатель MX13 Евро 6`,article:`2187831`,category:`-`,brand:`DAF`,priceEur:16,minOrder:`60 шт`,status:`transit`},
+  {name:`Фильтр топливоподкачивающего насоса`,article:`1949630`,category:`-`,brand:`PACCAR`,priceEur:25,minOrder:`80 шт`,status:`transit`},
+  {name:`Термостат системы охлаждения DAF EURO 6`,article:`1953171`,category:`-`,brand:`PACCAR`,priceEur:56,minOrder:`60 шт`,status:`transit`},
+  {name:`Термостат системы охлаждения DAF EURO 6`,article:`1661375`,category:`-`,brand:`PACCAR`,priceEur:38.50,minOrder:`60 шт`,status:`transit`},
+  {name:` Шайба шкворня`,article:`1924694`,category:`-`,brand:`DAF`,priceEur:10.65,minOrder:`30 шт`,status:`transit`},
+  {name:`Ремкомплект модуля вентиляции картера двигателя MX-13`,article:`2429331`,category:`-`,brand:`PACCAR`,priceEur:395,minOrder:`20 шт`,status:`transit`},
+  {name:`Модуль вентиляции картера с фильтрующим элементом`,article:`2419496RN`,category:`-`,brand:`PACCAR`,priceEur:605,minOrder:`20 шт`,status:`transit`},
+  {name:`Гильза блока цилиндров STD ДВС MX DAF`,article:`1865154`,category:`-`,brand:`PACCAR`,priceEur:104,minOrder:`60 шт`,status:`transit`},
+  {name:`Гильза блока цилиндров H=+0,25mm ДВС МХ DAF`,article:`1949832`,category:`-`,brand:`PACCAR`,priceEur:108.30,minOrder:`72 шт`,status:`transit`},
+  {name:`Гильза блока цилиндров двигателя MX H=+0,50мм`,article:`1942478`,category:`-`,brand:`PACCAR`,priceEur:108.30,minOrder:`72 шт`,status:`transit`},
+  {name:`Сайлентблок передней рессоры DAF`,article:`1357764`,category:`-`,brand:`DAF`,priceEur:28.45,minOrder:`50 шт`,status:`transit`},
+  {name:`Сайлентблок передней рессоры DAF`,article:`1890049`,category:`-`,brand:`DAF`,priceEur:74,minOrder:`20 шт`,status:`instock`},
+  {name:`Фильтр воздушный для DAF XF105`,article:`1534331`,category:`-`,brand:`TRP`,priceEur:42,minOrder:`259 шт`,status:`instock`},
+  {name:`Фильтр масляный DAF CF85/XF105`,article:`1537110`,category:`-`,brand:`TRP`,priceEur:10,minOrder:`465 шт`,status:`instock`},
+  {name:`Фильтр топливный DAF CF75IV/85IV/XF95/105`,article:`1526058`,category:`-`,brand:`TRP`,priceEur:8,minOrder:`2000 шт`,status:`instock`},
+  {name:`Смазка для роликоподшипников`,article:`1970672`,category:`-`,brand:`TRP`,priceEur:12.30,minOrder:`500 шт`,status:`instock`},
+  {name:`Тормозные колодки Super Heavy Duty DAF`,article:`1540192`,category:`-`,brand:`TRP`,priceEur:40.10,minOrder:`640 шт`,status:`instock`},
+  {name:`Фильтр масляный DAF CF/XF Евро 6, DAF XD/XG/XG+`,article:`2234788`,category:`-`,brand:`PACCAR`,priceEur:35.45,minOrder:`310 шт`,status:`instock`},
+  {name:`Фильтр топливный ДВС MX 11 DAF CF/XF Euro 6`,article:`2277128`,category:`-`,brand:`PACCAR`,priceEur:45,minOrder:`1726 шт`,status:`instock`},
+  {name:`Фильтр топливный DAF CF/XF Euro 6`,article:`2277129`,category:`-`,brand:`PACCAR`,priceEur:51,minOrder:`360 шт`,status:`instock`},
+  {name:`Масло Моторное DAF XTREME LD 10W30 PSQL`,article:`30101XX`,category:`-`,brand:`DAF`,fixedPrice:2800,minOrder:`20 л`,status:`instock`},
+  {name:`Блок мониторинга аккумуляторной батареи`,article:`VCK0012`,category:`-`,brand:`DAF`,fixedPrice:250000,minOrder:`2 шт`,status:`instock`},
+  {name:`Моторное масло ALD SAE 10W-40 (CI-4/SL) в канистрах 20 Л.`,article:`09374TR`,category:`-`,brand:`TRP`,fixedPrice:2100,minOrder:`6600 л`,status:`instock`},
+  {name:`Уплотнительное кольцо двигателя, резиновое`,article:`1960576`,category:`-`,brand:`DAF`,priceEur:4.02,minOrder:`2 шт`,status:`instock`},
+  {name:`Датчик давления масла`,article:`2127356`,category:`-`,brand:`DAF`,priceEur:124,minOrder:`2 шт`,status:`instock`},
+  {name:`Масло Моторное DAF XTREME LD 10W-30 PSQL`,article:`30102XX`,category:`-`,brand:`DAF`,fixedPrice:2700,minOrder:`9776 л`,status:`instock`},
+  {name:`Уплотнительное кольцо для заглушки блока цилиндров`,article:`1680502`,category:`-`,brand:`DAF`,priceEur:5.31,minOrder:`1 шт`,status:`instock`},
+  {name:`Уплотнительная заглушка`,article:`1734442`,category:`-`,brand:`DAF`,priceEur:3.02,minOrder:`4 шт`,status:`instock`},
+  {name:`Набор для капитального ремонта двигателя `,article:`1993212`,category:`-`,brand:`PACCAR`,priceEur:1005,minOrder:`20 шт`,status:`instock`},
+  {name:`Масло Моторное ALD SAE 10W-40`,article:`09201TR`,category:`-`,brand:`ALD`,fixedPrice:2000,minOrder:`20500 л`,status:`instock`},
+ ];
+const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
+// Получение актуального курса EUR/KZT + 15 тенге
+let _0xcr = 0;
+// Формула:
+// EUR → +10% пошлина (кроме фильтров)
+// → +16% НДС
+// → умножение на актуальный курс EUR/KZT + 15 ₸
+// → +30% маржа
+async function _0xap() {
+  try {
+    const response = await fetch('https://open.er-api.com/v6/latest/EUR');
+    const data = await response.json();
+    if (data && data.rates && data.rates.KZT) {
+      _0xcr = data.rates.KZT + 15;
+      document.getElementById('eurRate').textContent =
+        `Курс EUR/KZT: ${_0xcr.toFixed(2)} ₸`;
+      _0xpd.forEach(p => {
+        if (p.fixedPrice) {
+  p.price = p.fixedPrice;
+  return;
+}
+let _0xep = Number(p.priceEur) || 0;
+        const isFilter = p.name.toLowerCase().includes('фильтр');
+        // Пошлина
+        if (!isFilter) {
+          _0xep *= 1.10;
+        }
+        // НДС
+        _0xep *= 1.16;
+        // Конвертация в тенге
+        let _0xfp = _0xep * _0xcr;
+        // Маржа
+        _0xfp *= 1.30;
+        p.price = Math.ceil(_0xfp/100) * 100;
+      });
+      _0xr();
+    } else {
+      document.getElementById('eurRate').textContent =
+        'Курс временно недоступен';
+    }
+  } catch (e) {
+    document.getElementById('eurRate').textContent =
+      'Курс временно недоступен';
+  }
+}
+_0xap();
+// status options already in HTML
+document.getElementById('totalCount').textContent = _0xpd.length;
+const PAGE = 150;
+let page = 0, _0xfl = [..._0xpd];
+function _0xr() {
+  const q = document.getElementById('_0xsi').value.toLowerCase().trim();
+  const status = document.getElementById('_0xcf').value;
+  _0xfl = _0xpd.filter(p => {
+    const mq =
+      !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.article.toLowerCase().includes(q) ||
+      (p.brand && p.brand.toLowerCase().includes(q));
+    const ms = !status || p.status === status;
+    return mq && ms;
+  });
+  page = 0;
+  document.getElementById('resultCount').textContent = _0xfl.length;
+  const noRes = document.getElementById('noResults');
+  const tbody = document.getElementById('priceTableBody');
+  if (_0xfl.length === 0) {
+    tbody.innerHTML = '';
+    noRes.style.display = 'block';
+    return;
+  }
+  noRes.style.display = 'none';
+  _0xdr();
+}
+function _0xdr() {
+  const slice = _0xfl.slice(0, (page + 1) * PAGE);
+  document.getElementById('priceTableBody').innerHTML = slice.map(p => `
+    <tr><td class="td-name">${p.name}</td><td class="td-article">${p.article}</td><td><span class="status-badge ${p.status==='instock'?'status-instock':p.status==='transit'?'status-transit':'status-order'}">${p.status==='instock'?'В наличии':p.status==='transit'?'В пути':'На заказ'}</span></td><td>${p.brand || '-'}</td><td class="td-price">${fmt(p.price)}</td><td class="td-minOrder">${p.minOrder}</td></tr>
+  `).join('');
+}
+window.addEventListener('scroll', () => {
+  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 400) {
+    if ((page + 1) * PAGE < _0xfl.length) {
+      page++;
+      _0xdr();
+    }
+  }
+});
+document.getElementById('_0xsi').addEventListener('input', _0xr);
+document.getElementById('_0xcf').addEventListener('change', _0xr);
+_0xr();
+</script></body></html>
